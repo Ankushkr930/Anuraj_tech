@@ -124,3 +124,87 @@ footer .buttons {
     border: 1px solid rgba(229, 229, 229, 0.5);
     color: #888;
 }
+
+/* Dark Mode Styles */
+.dark-mode {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+}
+
+.dark-mode .todolist {
+    background: #34495e;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode h1 {
+    color: #ecf0f1;
+}
+
+.dark-mode .add-todo,
+.dark-mode .add-todo-date,
+.dark-mode .search-box {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    border-color: #7f8c8d;
+}
+
+.dark-mode .add-todo::placeholder {
+    color: #95a5a6;
+}
+
+.dark-mode .todo-item.pending {
+    background-color: #3a5067;
+    border-color: #4a627d;
+}
+
+.dark-mode .todo-item.completed {
+    background-color: #2c3e50;
+    color: #95a5a6;
+    border-color: #4a627d;
+}
+
+.dark-mode .todo-item.completed label {
+    text-decoration: line-through;
+}
+
+.dark-mode .footer {
+    border-top-color: #7f8c8d;
+}
+
+.dark-mode .filters li a {
+    color: #bdc3c7;
+}
+
+.dark-mode .filters li a.selected {
+    border-color: #3498db;
+    color: #3498db;
+}
+
+.dark-mode .theme-toggle {
+    background: none;
+    border: 1px solid #7f8c8d;
+    color: #ecf0f1;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 8px;
+}
+
+/* Style for the new Theme Toggle Button */
+.button.theme-toggle {
+    font-size: 16px;
+    padding: 2px 6px;
+    line-height: 1.5;
+    vertical-align: middle;
+    width: auto; /* Allow the button to size to its content */
+    background-color: #f0f0f0; /* A default background color */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Override for dark mode */
+.dark-mode .button.theme-toggle {
+    background-color: #4a627d;
+    border-color: #7f8c8d;
+    color: #ecf0f1;
+}

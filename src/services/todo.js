@@ -9,17 +9,20 @@ export function getAll() {
         {
             id: 1,
             text: 'Learn Javascript',
-            completed: false
+            completed: false,
+            dueDate: '2025-09-26' // Due date added
         },
         {
             id: 2,
             text: 'Learn React',
-            completed: false
+            completed: false,
+            dueDate: '2025-09-25' // Due date added (Today)
         },
         {
             id: 3,
             text: 'Build a React App',
-            completed: false
+            completed: false,
+            dueDate: '' // No due date
         }
     ]
 }

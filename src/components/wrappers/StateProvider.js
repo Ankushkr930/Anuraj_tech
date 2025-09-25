@@ -11,22 +11,30 @@ class StateProvider extends Component {
             query: '',
             mode: MODE_CREATE,
             filter: FILTER_ALL,
-            list: getAll()
+            list: getAll(),
+            theme: 'light' // 1. Add theme to state
         }
     }
 
     render() {
         let children = wrapChildrenWith(this.props.children, {
             data: this.state,
-            actions: objectWithOnly(this, ['addNew', 'changeFilter', 'changeStatus', 'changeMode', 'setSearchQuery'])
+            // 2. Add 'toggleTheme' to the actions
+            actions: objectWithOnly(this, ['addNew', 'changeFilter', 'changeStatus', 'changeMode', 'setSearchQuery', 'toggleTheme'])
         });
 
         return <div>{children}</div>;
     }
 
-    addNew(text) {
-        let updatedList = addToList(this.state.list, {text, completed: false});
+    // 3. Add the toggleTheme function
+    toggleTheme = () => {
+        this.setState(prevState => ({
+            theme: prevState.theme === 'light' ? 'dark' : 'light'
+        }));
+    };
 
+    addNew(data) {
+        let updatedList = addToList(this.state.list, data);
         this.setState({list: updatedList});
     }
 
@@ -36,7 +44,6 @@ class StateProvider extends Component {
 
     changeStatus(itemId, completed) {
         const updatedList = updateStatus(this.state.list, itemId, completed);
-
         this.setState({list: updatedList});
     }
 
